@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SALT & BUTTER | Artisan Bakery</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #faf7f0;
+      color: #44352b;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 8%;
+      background: #faf7f0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid #e9e0d4;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      color: #44352b;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 14px;
+    }
+
+    .cart {
+      background: #574333;
+      color: white;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 75px 8%;
+      gap: 40px;
+      min-height: 520px;
+    }
+
+    .hero-text {
+      max-width: 520px;
+    }
+
+    .tag {
+      color: #a47a54;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(45px, 6vw, 76px);
+      line-height: 1.1;
+      margin: 20px 0;
+    }
+
+    .hero-text p {
+      color: #827466;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .shop-btn {
+      display: inline-block;
+      background: #574333;
+      color: white;
+      padding: 15px 30px;
+      text-decoration: none;
+      border-radius: 30px;
+      font-size: 14px;
+    }
+
+    .hero img {
+      width: 48%;
+      height: 390px;
+      object-fit: cover;
+      border-radius: 48% 48% 8px 8px;
+    }
+
+    .section {
+      padding: 75px 8%;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      margin: 15px 0;
+    }
+
+    .subtitle {
+      color: #8c7d70;
+      margin-bottom: 40px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      text-align: left;
+    }
+
+    .product {
+      background: #fffdf9;
+      border-radius: 12px;
+      overflow: hidden;
+      padding-bottom: 20px;
+      transition: transform .3s;
+    }
+
+    .product:hover {
+      transform: translateY(-7px);
+    }
+
+    .product img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 18px;
+    }
+
+    .product h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+    }
+
+    .product p {
+      color: #928275;
+      font-size: 13px;
+      margin: 9px 0;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #a47a54;
+      margin: 12px 0;
+    }
+
+    .add-btn {
+      background: #574333;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 11px 17px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .about {
+      background: #eee5d8;
+      padding: 65px 8%;
+      text-align: center;
+    }
+
+    .about h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      max-width: 650px;
+      margin: auto;
+      color: #76695e;
+      line-height: 1.9;
+    }
+
+    footer {
+      background: #44352b;
+      color: #fff7ed;
+      text-align: center;
+      padding: 35px 15px;
+      line-height: 2;
+    }
+
+    #cart-count {
+      font-weight: bold;
+    }
+
+    @media(max-width: 850px) {
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero img {
+        width: 100%;
+        height: 300px;
+      }
+    }
+
+    @media(max-width: 500px) {
+      nav {
+        padding: 18px 5%;
+      }
+
+      nav a {
+        margin-left: 9px;
+        font-size: 12px;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+
+      .products {
+        grid-template-columns: 1fr;
+      }
+
+      .section h2 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">SALT & BUTTER.</div>
+    <div>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <button class="cart" onclick="checkout()">
+        Bag (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <span class="tag">ARTISAN BAKERY · FRESHLY BAKED</span>
+      <h1>A Little Salty, A Lot of Love.</h1>
+      <p>
+        Freshly baked salt bread made with love.
+        Crispy on the outside, soft and buttery on the inside.
+        Every bite is a little moment of happiness.
+      </p>
+      <a href="#menu" class="shop-btn">Explore Our Menu →</a>
+    </div>
+
+    <img
+      src="https://images.unsplash.com/photo-1608198093002-ad4e005484f1?w=900"
+      alt="Fresh artisan bread">
+  </section>
+
+  <section class="section" id="menu">
+    <span class="tag">OUR FAVORITES</span>
+    <h2>Fresh From The Oven</h2>
+    <p class="subtitle">A little happiness in every bite.</p>
+
+    <div class="products">
+
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600" alt="Original bread">
+        <div class="product-info">
+          <h3>Original Salt Bread</h3>
+          <p>Classic buttery goodness with a hint of sea salt.</p>
+          <div class="price">Rp 12.000</div>
+          <button class="add-btn" onclick="addCart('Original Salt Bread',12000)">
+            Add to Bag +
+          </button>
+        </div>
+      </div>
+
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600" alt="Chocolate pastry">
+        <div class="product-info">
+          <h3>Chocolate Salt Bread</h3>
+          <p>Rich chocolate filling in a buttery bread.</p>
+          <div class="price">Rp 15.000</div>
+          <button class="add-btn" onclick="addCart('Chocolate Salt Bread',15000)">
+            Add to Bag +
+          </button>
+        </div>
+      </div>
+
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=600" alt="Cheese pastry">
+        <div class="product-info">
+          <h3>Cheese Salt Bread</h3>
+          <p>Delicious cheese filling with a savory taste.</p>
+          <div class="price">Rp 16.000</div>
+          <button class="add-btn" onclick="addCart('Cheese Salt Bread',16000)">
+            Add to Bag +
+          </button>
+        </div>
+      </div>
+
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600" alt="Almond pastry">
+        <div class="product-info">
+          <h3>Almond Salt Bread</h3>
+          <p>Buttery bread topped with crunchy almonds.</p>
+          <div class="price">Rp 17.000</div>
+          <button class="add-btn" onclick="addCart('Almond Salt Bread',17000)">
+            Add to Bag +
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <span class="tag">OUR STORY</span>
+    <h2>Baked With Love.</h2>
+    <p>
+      At Salt & Butter, we believe that the simplest things
+      bring the greatest happiness. Our salt bread is made
+      with carefully selected ingredients, freshly baked
+      to give you the perfect balance of buttery and savory.
+      Made fresh, served with love.
+    </p>
+  </section>
+
+  <footer>
+    <h2 class="logo">SALT & BUTTER.</h2>
+    <p>Freshly baked, always made with love.</p>
+    <p>© 2026 Salt & Butter Bakery. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    let cart = [];
+    let totalItems = 0;
+
+    function addCart(name, price) {
+      cart.push({name, price});
+      totalItems++;
+
+      document.getElementById("cart-count").innerText = totalItems;
+
+      alert(name + " berhasil ditambahkan ke keranjang!");
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Keranjang kamu masih kosong!");
+        return;
+      }
+
+      let message = "Halo Salt & Butter! Saya ingin memesan:%0A%0A";
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        message += (index + 1) + ". " + item.name +
+          " - Rp " + item.price.toLocaleString("id-ID") + "%0A";
+        total += item.price;
+      });
+
+      message += "%0ATotal: Rp " + total.toLocaleString("id-ID");
+      message += "%0A%0ATerima kasih!";
+
+      // Ganti nomor berikut dengan nomor WhatsApp toko kamu
+      let phone = "628xxxxxxxxxx";
+
+      window.open("https://wa.me/" + phone + "?text=" + message, "_blank");
+    }
+  </script>
+
+</body>
+</html>
